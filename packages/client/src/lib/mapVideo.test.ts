@@ -18,7 +18,6 @@ interface FakeVideo {
   addEventListener: ReturnType<typeof vi.fn>;
 }
 const fakeVideo = (play = vi.fn(async () => undefined)): FakeVideo => ({ play, pause: vi.fn(), addEventListener: vi.fn() });
-const asElement = (video: FakeVideo) => video as unknown as HTMLVideoElement;
 const reducedMotion = (reduced: boolean) => vi.stubGlobal("matchMedia", () => ({ matches: reduced }));
 
 const onUi = vi.fn();

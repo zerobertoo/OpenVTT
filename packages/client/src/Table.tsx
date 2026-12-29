@@ -111,6 +111,7 @@ export function Table({ worldId, user }: Props) {
   } = useTableUi.getState();
 
   // Each world starts with a clean UI: no selected token, chat tab, panels open.
+  // biome-ignore lint/correctness/useExhaustiveDependencies: the extra dependencies are what re-runs the effect
   useEffect(() => reset, [worldId, reset]);
   const [helpOpen, setHelpOpen] = useState(false);
   const rulerShape = usePreferences((p) => p.rulerShape);
@@ -158,6 +159,7 @@ export function Table({ worldId, user }: Props) {
     () => undoableActions(worldId, move, isGmRole ? useUndo.getState().record : () => () => undefined),
     [worldId, move, isGmRole],
   );
+  // biome-ignore lint/correctness/useExhaustiveDependencies: the extra dependencies are what re-runs the effect
   useEffect(() => useUndo.getState().clear, [worldId]);
   // An effect acts on the tokens as they are when it lands, not as they were when it was fired.
   const latestFloorTokens = useRef<TokenDto[]>([]);

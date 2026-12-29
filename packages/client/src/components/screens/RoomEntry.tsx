@@ -84,6 +84,7 @@ export function RoomEntry({ state, userId, fallbackName }: Props) {
               <span className="entry-ring" style={{ animationDelay: "0.7s" }} />
               {Array.from({ length: SPARKS }, (_, i) => (
                 <span
+                  // biome-ignore lint/suspicious/noArrayIndexKey: decorative items in a fixed order
                   key={i}
                   className="entry-spark"
                   style={

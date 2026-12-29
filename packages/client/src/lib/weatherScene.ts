@@ -165,7 +165,8 @@ export class WeatherScene {
   }
 
   private stepRipples(dt: number) {
-    this.ripples = this.ripples.filter((ripple) => (ripple.age += dt) < 0.6);
+    for (const ripple of this.ripples) ripple.age += dt;
+    this.ripples = this.ripples.filter((ripple) => ripple.age < 0.6);
     const rain = Math.max(this.level("rain") * 28, this.level("storm") * 70);
     const born = rain * dt;
     const count = Math.floor(born) + (Math.random() < born % 1 ? 1 : 0);

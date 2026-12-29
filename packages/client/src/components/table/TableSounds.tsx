@@ -13,6 +13,7 @@ export function TableSounds({ state, userId }: { state: WorldStateDto; userId: s
   const myTurn =
     tableRole(state.yourRole) !== "gm" && state.tokens.some((tk) => tk.id === turnTokenId && tk.controllerIds.includes(userId));
 
+  // biome-ignore lint/correctness/useExhaustiveDependencies: the extra dependencies are what re-runs the effect
   useEffect(() => {
     if (!myTurn) return;
     chime();
@@ -55,6 +56,7 @@ function TableMusic({ assetId, playing, masterVolume }: { assetId: string | null
   // Browsers refuse to start sound before the person has interacted with the page.
   const [blocked, setBlocked] = useState(false);
 
+  // biome-ignore lint/correctness/useExhaustiveDependencies: the extra dependencies are what re-runs the effect
   useEffect(() => {
     const element = audio.current;
     if (!element) return;
