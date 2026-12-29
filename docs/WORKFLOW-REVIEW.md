@@ -81,9 +81,10 @@ Judged for one maintainer, no releases and, so far, no issues or external pull r
 
 In the change that follows this review: production-only, non-root Docker image with a start-up check in CI; lint fails on warnings (`noNonNullAssertion` and `useSemanticElements` turned off, the intentional hook and key cases annotated); visual tests, historical notes and `labels.yml` removed; `FRONTEND.md` reduced to conventions; DCO scoped to external contributors; Storybook build added to CI; table bundle budget raised to 230 KB.
 
+Repository settings, changed on 2026-12-29: branches must be up to date before merging, and merge commits are disabled.
+
 Still open:
 
-- Repository settings: require up-to-date branches, disable merge commits.
 - Keeping or removing Storybook (kept for now, and checked by CI).
 - `changes.sh` and the four e2e shards are kept on purpose.
 - `pnpm.overrides` stay: the review was wrong to list them as removable. Without them `pnpm audit` reports moderate `minimatch` advisories on 10.2.6.
