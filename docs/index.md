@@ -35,6 +35,6 @@ Reference: [world file format](world-file-format.md).
 | [Governance](../GOVERNANCE.md), [Code of Conduct](../CODE_OF_CONDUCT.md), [Security](../SECURITY.md), [Support](../SUPPORT.md) | How the project works |
 | [Changelog](../CHANGELOG.md) | Notable changes |
 
-## Design notes
+## Design
 
-`PLAN-*.md` files record the design of individual features (lighting, floors, animated maps, map import, UI primitives) and [AUDIT-ui.md](AUDIT-ui.md) is a UI audit. They are historical working notes: the code and the guides above are authoritative. [PRODUCT.md](../PRODUCT.md) and [DESIGN.md](../DESIGN.md) describe who the product is for and its visual language.
+[PRODUCT.md](../PRODUCT.md) and [DESIGN.md](../DESIGN.md) describe who the product is for and its visual language.

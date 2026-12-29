@@ -48,6 +48,7 @@ export function TokenEditor({ token, players, actors, isGm, floors = [], onPatch
   // The editor is not remounted when the color or angle changes (that would close the popover and drop slider focus),
   // so the local values follow the token once the server confirms it.
   useEffect(() => setColor(token.color), [token.color]);
+  // biome-ignore lint/correctness/useExhaustiveDependencies: the extra dependencies are what re-runs the effect
   useEffect(() => setRotation(null), [token.rotation]);
   const changeColor = (next: string) => {
     setColor(next);

@@ -53,6 +53,7 @@ jobs:
       - run: pnpm test
       - run: pnpm build
       - run: pnpm check:bundle
+      - run: pnpm --filter @openvtt/client build-catalog
 
   # The suite runs on one worker (every test shares one temporary database), so it is split across runners
   # instead: each shard has its own server and database.
@@ -105,3 +106,15 @@ jobs:
     steps:
       - uses: actions/checkout@v7
       - run: docker build -t openvtt .
+      # Older images ran as root, so an upgraded install has root-owned files on its volume.
+      - name: Start the image on a root-owned data volume
+        run: |
+          docker run --rm --entrypoint sh -v data:/data openvtt -c 'mkdir -p /data/assets && touch /data/assets/old'
+          docker run -d --name openvtt -v data:/data openvtt
+          for attempt in $(seq 30); do
+            docker exec openvtt node -e "fetch('http://localhost:3000/healthz').then(r=>process.exit(r.ok?0:1),()=>process.exit(1))" && break
+            [ "$attempt" = 30 ] && { docker logs openvtt; exit 1; }
+            sleep 1
+          done
+          test "$(docker exec openvtt stat -c %U /proc/1)" = node
+          test "$(docker exec openvtt stat -c %U /data/openvtt.db /data/assets/old | sort -u)" = node

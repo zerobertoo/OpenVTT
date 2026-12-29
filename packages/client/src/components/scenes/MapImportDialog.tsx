@@ -109,6 +109,7 @@ export function MapImportDialog({ open, onOpenChange, onCreate, pending, error, 
           className="grid gap-4"
         >
           {drafts.map((draft, i) => (
+            // biome-ignore lint/suspicious/noArrayIndexKey: the list is replaced as a whole, never reordered
             <fieldset key={`${draft.name}-${i}`} className="m-0 grid min-w-0 gap-3 border-0 p-0">
               {drafts.length > 1 && <legend className="mb-1 font-semibold">{draft.name}</legend>}
               <p className="m-0 text-ink-2">

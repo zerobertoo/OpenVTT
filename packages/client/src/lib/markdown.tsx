@@ -36,6 +36,7 @@ export function Markdown({ source }: { source: string }) {
       blocks.push(
         <p key={blocks.length}>
           {paragraph.map((line, i) => (
+            // biome-ignore lint/suspicious/noArrayIndexKey: blocks are re-parsed as a whole and hold no state
             <Fragment key={i}>
               {i > 0 && <br />}
               {inline(line)}
@@ -47,6 +48,7 @@ export function Markdown({ source }: { source: string }) {
       blocks.push(
         <ul key={blocks.length}>
           {list.map((item, i) => (
+            // biome-ignore lint/suspicious/noArrayIndexKey: blocks are re-parsed as a whole and hold no state
             <li key={i}>{inline(item)}</li>
           ))}
         </ul>,

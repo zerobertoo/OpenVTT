@@ -33,6 +33,7 @@ export function EnvironmentOverlay({ environment }: { environment: EnvironmentDt
   const show = busy || tints.length > 0 || look.particles.length > 0;
   const particlesKey = look.particles.join();
 
+  // biome-ignore lint/correctness/useExhaustiveDependencies: the scene is made once per mount; kinds are applied below
   useEffect(() => {
     const element = canvas.current;
     const ctx = element?.getContext("2d");
@@ -90,7 +91,6 @@ export function EnvironmentOverlay({ environment }: { environment: EnvironmentDt
       scene.current = null;
       kick.current = () => undefined;
     };
-    // biome-ignore lint/correctness/useExhaustiveDependencies: the scene is made once per mount; kinds are applied below
   }, [show]);
 
   // biome-ignore lint/correctness/useExhaustiveDependencies: the key stands for the particle list

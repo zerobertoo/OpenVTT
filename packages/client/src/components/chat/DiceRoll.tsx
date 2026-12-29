@@ -62,9 +62,11 @@ export function DiceRoll({ roll, animate }: { roll: RollResult; animate: boolean
   return (
     <div className="roll-dice" aria-hidden="true">
       {roll.parts.map((part: RollPart, i) => (
+        // biome-ignore lint/suspicious/noArrayIndexKey: a roll never reorders its dice
         <span key={i} className="contents">
           {(i > 0 || part.sign < 0) && <span className="roll-op">{part.sign < 0 ? "−" : "+"}</span>}
           {part.results.map((value, j) => (
+            // biome-ignore lint/suspicious/noArrayIndexKey: a roll never reorders its dice
             <Die key={j} sides={part.sides} value={value} kept={part.kept.includes(j)} index={index++} animate={animate} />
           ))}
         </span>

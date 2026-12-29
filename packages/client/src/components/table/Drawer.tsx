@@ -37,7 +37,6 @@ function DrawerResizer() {
   const setWidth = usePreferences((p) => p.setDrawerWidth);
   const clamp = (value: number) => Math.round(Math.min(MAX_DRAWER, Math.max(MIN_DRAWER, value)));
   return (
-    // biome-ignore lint/a11y/useSemanticElements: a focusable, adjustable separator has no native element
     <div
       role="separator"
       aria-orientation="vertical"

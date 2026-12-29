@@ -12,6 +12,8 @@ git pull
 docker compose up -d --build
 ```
 
+The server runs as the unprivileged `node` user (uid 1000) and takes ownership of the files in `/data` when it starts; if you mount a host folder there, its owner changes on the host too.
+
 The `openvtt-data` volume is kept. Check `docker compose logs -f openvtt` for errors and `curl http://localhost:3000/healthz` for health.
 
 To go back: `git checkout <previous commit>`, restore the pre-upgrade database copy, and rebuild.

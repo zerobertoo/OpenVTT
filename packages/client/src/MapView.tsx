@@ -172,6 +172,7 @@ export function MapView(props: Props) {
   const [renderFailed, setRenderFailed] = useState(false);
 
   // One Pixi application for the lifetime of the component.
+  // biome-ignore lint/correctness/useExhaustiveDependencies: the Pixi app is created once; `latest` is a ref read inside its handlers
   useEffect(() => {
     const element = host.current!;
     const app = new Application();
@@ -683,6 +684,7 @@ export function MapView(props: Props) {
     // The application is created once; prop changes are pushed through `syncAll` below.
   }, []);
 
+  // biome-ignore lint/correctness/useExhaustiveDependencies: the extra dependencies are what re-runs the effect
   useEffect(() => {
     syncAll.current();
   }, [
@@ -803,6 +805,7 @@ export function MapView(props: Props) {
       playEffect(e.app, e.world, { ...change, sceneId: currentScene.id, floorId: currentFloor.id }, currentScene.gridSize, reduced);
   }, [floorTokens, currentScene, currentFloor]);
 
+  // biome-ignore lint/correctness/useExhaustiveDependencies: the extra dependencies are what re-runs the effect
   useEffect(() => {
     engine.current?.ruler.clear();
     if (engine.current) engine.current.rulerLabel.text = "";
