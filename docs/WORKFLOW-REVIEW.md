@@ -35,7 +35,7 @@ Median CI run: 5.4 min over the last 76 runs.
 
 Ordered by impact.
 
-1. **`main` is not tested after an auto-merge.** A merge made with `GITHUB_TOKEN` does not trigger `push` workflows: `fd04c76` (#34) has no CI run. With `strict: false`, a PR can also be merged while behind `main`, so a broken combination would go unnoticed. Options: turn on "require branches to be up to date"; enable auto-merge with a GitHub App or fine-grained token; or add a `schedule` trigger to CI.
+1. **`main` is not tested after an auto-merge.** A merge made with `GITHUB_TOKEN` does not trigger `push` workflows: `fd04c76` (#34) has no CI run. With `strict: false`, a PR can also be merged while behind `main`, so a broken combination would go unnoticed. Decision: turn on "require branches to be up to date before merging" (a repository setting, not a file). Every PR is then tested against the current `main` before it merges; a Dependabot PR that falls behind waits until it is rebased.
 2. **The Docker image ships development dependencies and runs as root.** `pnpm install` has no `--prod` in the final image, so Playwright, Storybook, Vite and friends are included. A multi-stage build plus `USER node` fixes both (the `/data` volume ownership of existing installs needs care). Image size was not measured.
 3. **Lint passes with 165 warnings.** 133 are `noNonNullAssertion`, which buries the useful ones (11 `useExhaustiveDependencies`, 1 unused variable, 1 unused suppression). Decide on that rule (turn it off or fix it), clear the rest, then fail on warnings.
 4. **The bundle budget has no room on the table chunk** (219.1 of 220 KB), so the next weekly update will likely fail. All six recent `check:bundle` failures were on the Dependabot PR.
