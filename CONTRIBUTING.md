@@ -56,10 +56,10 @@ pnpm typecheck
 pnpm test           # Vitest: sdk, server and client unit tests
 pnpm build && pnpm check:bundle   # client build and bundle budget
 pnpm test:e2e       # Playwright; builds the client first
-pnpm catalog        # optional: Storybook component catalog on :6006
+pnpm catalog        # optional: Storybook component catalog on :6006 (CI checks that it builds)
 ```
 
-End-to-end tests start their own server on port 3100 with a temporary database. Locally they use your installed Chrome; if you do not have it, run `pnpm exec playwright install chromium` and set `CI=1` for the run. Visual regression tests (`pnpm test:visual`) only run on request because their baselines come from Linux CI.
+End-to-end tests start their own server on port 3100 with a temporary database. Locally they use your installed Chrome; if you do not have it, run `pnpm exec playwright install chromium` and set `CI=1` for the run.
 
 Tests are expected with behavior changes. Anything about permissions, hidden information or synchronization needs a server test that proves a client without access gets nothing.
 
@@ -84,7 +84,7 @@ UI strings live in `packages/client/src/i18n/<locale>.json`. To add a language, 
 
 ### Developer Certificate of Origin
 
-There is no CLA. Contributions are licensed under the project licenses (AGPL-3.0 for the core, MIT for the SDK and schemas), and every commit from a contributor must be signed off to certify the [DCO](https://developercertificate.org/):
+There is no CLA. Contributions are licensed under the project licenses (AGPL-3.0 for the core, MIT for the SDK and schemas), and every commit from an external contributor must be signed off (the maintainer's own commits are exempt) to certify the [DCO](https://developercertificate.org/):
 
 ```sh
 git commit -s -m "fix(vision): keep closed doors opaque"
@@ -103,4 +103,4 @@ Review is done on a best effort basis by a single maintainer ([governance](GOVER
 
 ## Labels
 
-Maintainers use the labels listed in [.github/labels.yml](.github/labels.yml): type (`bug`, `enhancement`, `question`, `documentation`), status (`needs-triage`, `needs-info`), area (`area/map`, `area/server`, `area/systems`, `area/i18n`, `area/ops`) and welcome signs (`good first issue`, `help wanted`). Only maintainers apply labels; you do not need to set any when opening an issue.
+Maintainers label issues by type, status and area. You do not need to set any when opening an issue.
