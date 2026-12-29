@@ -67,7 +67,7 @@ Known limit: the map picture itself is darkened on screen, not withheld, so secr
 |---|---|---|
 | Logic, rules, permissions, leaks, import/export | Vitest | `packages/*/src/*.test.ts` |
 | Components and helpers | Vitest + Testing Library | `packages/client/src` |
-| Whole app in a browser, accessibility (axe), visual | Playwright | `e2e/` |
+| Whole app in a browser, accessibility (axe) | Playwright | `e2e/` |
 | Bundle budget | `scripts/check-bundle-size.mjs` | CI |
 
 CI (`.github/workflows/ci.yml`) runs lint, i18n check, typecheck, unit tests, build, bundle budget, e2e and a Docker build; CodeQL (GitHub's default setup) and Dependabot are enabled on the repository.

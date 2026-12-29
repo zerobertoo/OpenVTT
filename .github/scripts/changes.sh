@@ -19,7 +19,7 @@ while IFS= read -r file; do
       docker=true
       ;;
     docs/* | site/* | .github/ISSUE_TEMPLATE/* | .github/CODEOWNERS | .github/PULL_REQUEST_TEMPLATE.md | \
-      .github/labels.yml | .github/dependabot.yml | LICENSE | CITATION.cff | .editorconfig | .gitattributes)
+      .github/dependabot.yml | LICENSE | CITATION.cff | .editorconfig | .gitattributes)
       ;;
     */*) # nested paths: only docs/ and site/ above are skipped
       code=true
