@@ -4,6 +4,10 @@ All notable changes to this project are documented here. The format follows [Kee
 
 ## [Unreleased]
 
+### Changed
+
+- The Docker image no longer includes development dependencies and runs the server as the unprivileged `node` user (uid 1000). On start it takes ownership of the files in `/data`, so existing volumes keep working; with a bind mount, those files change owner on the host.
+
 ### Added
 
 - Documentation: getting started, configuration, reverse proxy, backup and restore, upgrading, troubleshooting and FAQ, architecture, and tutorials (first session, importing maps, lighting and fog of war), indexed in `docs/index.md`.
