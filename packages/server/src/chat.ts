@@ -7,7 +7,8 @@ import type { Viewer } from "./tokens.ts";
 
 const HISTORY_LIMIT = 100;
 export const MAX_EXPORTED_MESSAGES = 10000;
-const ROLL_COMMAND = /^\/(r|roll|gr|gmroll)\s+(.+)$/i;
+// the notation must start at a non-space, or `\s+` and `.` backtrack quadratically over a run of spaces
+const ROLL_COMMAND = /^\/(r|roll|gr|gmroll)\s+(\S.*)$/i;
 
 interface MessageRow {
   id: string;
